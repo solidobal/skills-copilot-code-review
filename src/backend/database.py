@@ -10,6 +10,7 @@ client = MongoClient('mongodb://localhost:27017/')
 db = client['mergington_high']
 activities_collection = db['activities']
 teachers_collection = db['teachers']
+announcements_collection = db['announcements']
 
 # Methods
 
@@ -49,6 +50,11 @@ def init_database():
         for teacher in initial_teachers:
             teachers_collection.insert_one(
                 {"_id": teacher["username"], **teacher})
+
+    # Initialize announcements if empty
+    if announcements_collection.count_documents({}) == 0:
+        for announcement in initial_announcements:
+            announcements_collection.insert_one(announcement)
 
 
 # Initial database if empty
@@ -205,5 +211,24 @@ initial_teachers = [
         "display_name": "Principal Martinez",
         "password": hash_password("admin789"),
         "role": "admin"
+    }
+]
+
+initial_announcements = [
+    {
+        "title": "Activity Registration Open",
+        "message": "🎯 Activity registration is now open for all students! Join your favorite extracurricular activities and make the most of your high school experience. Don't lose your spot!",
+        "start_date": "2026-12-10",
+        "expiration_date": "2026-12-31",
+        "created_by": "principal",
+        "created_at": "2026-12-10T22:00:00Z"
+    },
+    {
+        "title": "Winter Break Schedule",
+        "message": "🎄 All activities will be suspended during winter break from December 20-January 5. Regular activities resume on January 6.",
+        "start_date": "2026-12-15",
+        "expiration_date": "2026-12-19",
+        "created_by": "principal",
+        "created_at": "2026-12-10T22:00:00Z"
     }
 ]
